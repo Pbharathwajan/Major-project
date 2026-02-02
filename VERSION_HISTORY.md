@@ -1,5 +1,52 @@
 # Project Version History
 
+## v5.0.0: Generative AI Integration (Data Augmentation + Representation Learning)
+**Goal:** Integrate generative models for EEG data augmentation and unsupervised feature learning.
+
+**Project Pitch:** *"This work integrates generative models for EEG data augmentation and representation learning to enhance classical machine learning–based epileptic seizure detection."*
+
+### Changes & Methods
+1.  **Generative Models Implementation:**
+    *   **VAE (Variational Autoencoder):** For generating synthetic seizure EEG samples to balance class distribution.
+        - Architecture: Encoder (Dense 128→64) → Latent Space (32-dim) → Decoder (64→128→178)
+        - Loss: MSE reconstruction + KL divergence regularization
+    *   **GAN (Generative Adversarial Network):** Alternative augmentation approach for high-quality synthetic EEG generation.
+        - Generator: Dense layers (100→128→256→178) with BatchNorm and Dropout
+        - Discriminator: Dense layers (178→256→128→1) with binary classification
+    *   **Autoencoder for Feature Learning:** Unsupervised feature extraction from raw EEG signals.
+        - Dense AE: 178 → 128 → 64 (encoding) → 128 → 178 (reconstruction)
+        - Conv1D AE: Better captures temporal patterns (Conv1D → MaxPool → Dense → UpSample → Conv1D)
+
+2.  **Data Augmentation Pipeline:**
+    *   Class-specific training: Train VAE/GAN exclusively on minority class (seizure samples)
+    *   Balanced dataset creation: Generate synthetic samples to match majority class count
+    *   Quality validation: Ensure synthetic samples preserve statistical properties of real EEG
+
+3.  **Hybrid Feature Engineering:**
+    *   Combined autoencoder-learned features (64-dim) with traditional features (221-dim)
+    *   Total hybrid feature space: 285 dimensions
+    *   Leverages both unsupervised representation learning and domain-specific signal processing
+
+4.  **Experimental Approaches:**
+    *   **Baseline:** Original ML pipeline (no augmentation)
+    *   **Approach 1:** VAE augmentation + Traditional ML
+    *   **Approach 2:** Autoencoder features + Traditional features + ML
+    *   **Approach 3:** GAN augmentation + Traditional ML
+    *   **Approach 4:** VAE augmentation + Autoencoder features + ML (Full Generative Pipeline)
+
+5.  **New Files Created:**
+    *   `models/generative.py`: VAE, GAN, and Autoencoder implementations
+    *   `models/augmentation.py`: Utilities for class-balanced augmentation
+    *   `main_generative.py`: Complete pipeline with all generative approaches
+
+### Expected Impact
+- **Data Imbalance Mitigation:** Synthetic sample generation addresses class imbalance
+- **Representation Learning:** Autoencoders capture latent temporal patterns not in handcrafted features
+- **Robustness:** Augmented training data may improve generalization to unseen seizure patterns
+- **Comparative Analysis:** Systematic evaluation of generative vs traditional approaches
+
+---
+
 ## v4.0.0: Deep Learning Integration (Comparative Analysis)
 **Goal:** Implement original Deep Learning (CNN) requirements and compare with ML approach.
 

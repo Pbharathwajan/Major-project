@@ -24,10 +24,10 @@ def evaluate_model(model, X_test, y_test, model_name="Model"):
     print("-" * 30)
     
     return {
-        "Model": model_name,
-        "Accuracy": accuracy,
-        "Sensitivity": sensitivity,
-        "Specificity": specificity,
-        "Precision": precision,
-        "ROC-AUC": roc_auc
+        "model": model_name,
+        "accuracy": accuracy,
+        "sensitivity": sensitivity,
+        "specificity": specificity,
+        "precision": precision,
+        "roc_auc": roc_auc
     }
