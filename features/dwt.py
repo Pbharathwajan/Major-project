@@ -1,10 +1,22 @@
 import numpy as np
 import pywt
+from scipy.stats import skew, kurtosis, entropy as scipy_entropy
+
+def calculate_entropy(signal):
+    """Calculates Shannon Entropy of the signal square (energy)"""
+    # Normalize signal to probability distribution
+    # Energy distribution
+    energy = signal**2
+    total_energy = np.sum(energy)
+    if total_energy == 0:
+        return 0
+    p = energy / total_energy
+    return scipy_entropy(p)
 
 def extract_dwt_features(signal, wavelet='db4', level=4):
     """
     Extracts statistical features from DWT coefficients.
-    Returns a list of features: [Mean_A, Std_A, Energy_A, Mean_D1, Std_D1, Energy_D1, ...]
+    Returns: [Mean, Std, Energy, Skew, Kurtosis, Entropy] * (level + 1)
     """
     coeffs = pywt.wavedec(signal, wavelet, level=level)
     features = []
@@ -12,8 +24,10 @@ def extract_dwt_features(signal, wavelet='db4', level=4):
     for coeff in coeffs:
         features.append(np.mean(coeff))
         features.append(np.std(coeff))
-        features.append(np.sum(coeff**2))
-        # We can add more stats like Entropy, Max, Min if needed
+        features.append(np.sum(coeff**2)) # Energy
+        features.append(skew(coeff))
+        features.append(kurtosis(coeff))
+        features.append(calculate_entropy(coeff))
         
     return features
 

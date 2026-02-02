@@ -1,5 +1,5 @@
 from sklearn.svm import SVC
-from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier
+from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier, VotingClassifier
 from sklearn.neighbors import KNeighborsClassifier
 try:
     from xgboost import XGBClassifier
@@ -15,7 +15,7 @@ def get_models():
     Returns a dictionary of models as per the guide priority order.
     """
     models = {
-        "SVM (RBF)": SVC(kernel='rbf', probability=True, random_state=42),
+        "SVM (RBF)": SVC(kernel='rbf', C=10, probability=True, random_state=42),
         "Extreme Random Trees": ExtraTreesClassifier(n_estimators=100, random_state=42),
         "Random Forest": RandomForestClassifier(n_estimators=100, random_state=42),
         "KNN": KNeighborsClassifier(n_neighbors=5)
@@ -35,3 +35,19 @@ def train_all_models(models, X_train, y_train):
         model.fit(X_train, y_train)
         trained_models[name] = model
     return trained_models
+
+def get_voting_classifier(models):
+    """
+    Creates a voting classifier from the best individual models.
+    """
+    # Filter out KNN and XGBoost (if missing)
+    estimators = []
+    if "SVM (RBF)" in models:
+        estimators.append(('svm', models["SVM (RBF)"]))
+    if "Extreme Random Trees" in models:
+        estimators.append(('et', models["Extreme Random Trees"]))
+    if "Random Forest" in models:
+        estimators.append(('rf', models["Random Forest"]))
+        
+    voting_clf = VotingClassifier(estimators=estimators, voting='soft')
+    return voting_clf
