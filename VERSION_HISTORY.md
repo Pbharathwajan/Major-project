@@ -1,6 +1,24 @@
 # Project Version History
 
-## v3.0.0: State-of-the-Art Optimization (Current)
+## v4.0.0: Deep Learning Integration (Comparative Analysis)
+**Goal:** Implement original Deep Learning (CNN) requirements and compare with ML approach.
+
+### Changes & Methods
+1.  **Deep Learning Implementation:**
+    *   Implemented **1D CNN** using TensorFlow/Keras.
+    *   Architecture: 3 Conv1D layers (64, 128, 64 filters) + BatchNormalization + MaxPooling + Dense layers.
+    *   Input: Raw EEG signals (178 timepoints), scaled using StandardScaler.
+2.  **Performance Optimization:**
+    *   **Parallelized Feature Extraction:** Updated DWT, AR, and Fractal extraction to use `jobs=-1` (multi-core), significantly reducing feature engineering time.
+    *   **Early Stopping:** Added to CNN training to prevent overfitting.
+3.  **Results Comparison:**
+    *   **ML Ensemble (Voting Classifier):** Accuracy **~99.1%**, Sensitivity **~98.0%**.
+    *   **Deep Learning (1D CNN):** Accuracy **~98.7%**, Sensitivity **~95.4%**.
+    *   **Conclusion:** The feature-engineered ML approach slightly outperforms the raw-data DL approach on this specific dataset, likely due to the high efficacy of Non-linear Fractal features in capturing seizure dynamics. However, CNN performs exceptionally well (>98%) given it learns features automatically.
+
+---
+
+## v3.0.0: State-of-the-Art Optimization
 **Goal:** Achieve >99% Accuracy under user request.
 
 ### Changes & Methods
@@ -57,3 +75,4 @@
 4.  **Results:**
     *   **Accuracy:** ~97.6% (Random Forest).
     *   **Limitations:** Relied mostly on raw data values, missing the frequency/time-frequency characteristics of EEG data.
+

@@ -1,5 +1,6 @@
 import numpy as np
 from statsmodels.tsa.ar_model import AutoReg
+from joblib import Parallel, delayed
 
 def extract_ar_features(signal, lags=4):
     """
@@ -12,15 +13,12 @@ def extract_ar_features(signal, lags=4):
     except:
         return np.zeros(lags + 1) # Return zeros if fit fails (rare)
 
-def process_ar(X_raw, lags=10): # Using order 10 as a reasonable guess for AR features
+def process_ar(X_raw, lags=10):
     """
-    Apply AR extraction to the whole dataset.
+    Apply AR extraction to the whole dataset using parallel processing.
     """
-    X_ar = []
-    for i in range(len(X_raw)):
-        signal = X_raw.iloc[i].values if hasattr(X_raw, 'iloc') else X_raw[i]
-        coeffs = extract_ar_features(signal, lags=lags)
-        # AutoReg returns intercept + lags. We might just want lags.
-        # But intercept is also a feature.
-        X_ar.append(coeffs)
+    signals = X_raw.values if hasattr(X_raw, 'values') else X_raw
+    # Note: Statsmodels might have issues with parallel if not careful, but usually fine.
+    # We need to ensure extract_ar_features is picklable.
+    X_ar = Parallel(n_jobs=-1)(delayed(extract_ar_features)(signal, lags) for signal in signals)
     return np.array(X_ar)

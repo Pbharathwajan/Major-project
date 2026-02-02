@@ -1,0 +1,49 @@
+Epileptic Seizure Detection – Project Specification
+Dataset Description
+The dataset consists of 5 folders with 100 EEG recordings each (500 subjects total). Each
+recording is 23.6 seconds long, sampled into 4097 data points. Signals were segmented into 23
+non-overlapping chunks of 1 second (178 samples each), resulting in 11,500 samples. Each
+sample has 178 features and one label.
+Class Labels
+1
+1 – Seizure activity (epileptic)
+2
+2 – Tumor region EEG (non-epileptic)
+3
+3 – Healthy region EEG (non-epileptic)
+4
+4 – Eyes closed EEG (non-epileptic)
+5
+5 – Eyes open EEG (non-epileptic)
+Feature Engineering Enhancements
+1
+Fractal features: Hurst Exponent, Higuchi Fractal Dimension
+2
+Time-domain statistics: mean, variance, skewness, kurtosis
+3
+Combined DWT + AR + fractal + statistical features
+4
+Systematic feature selection using correlation, feature importance, RFE, PCA
+5
+Feature reduction of ~45–50% with maintained or improved accuracy
+Modeling and Optimization
+1
+Binary classification: seizure vs non-seizure
+2
+Classifiers: SVM, Random Forest, Extra Trees, KNN
+3
+Hyperparameter tuning using GridSearchCV and RandomizedSearchCV
+4
+Target accuracy: 99.3–99.5% with improved sensitivity and specificity
+5
+10-fold cross-validation with held-out test set
+Deployment Goals
+1
+40–50% faster training and inference
+2
+Low memory footprint
+3
+Suitable for real-time and portable seizure detection systems
+4
+Fully reproducible experimental pipeline
+

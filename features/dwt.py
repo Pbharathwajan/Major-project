@@ -1,6 +1,7 @@
 import numpy as np
 import pywt
 from scipy.stats import skew, kurtosis, entropy as scipy_entropy
+from joblib import Parallel, delayed
 
 def calculate_entropy(signal):
     """Calculates Shannon Entropy of the signal square (energy)"""
@@ -33,12 +34,8 @@ def extract_dwt_features(signal, wavelet='db4', level=4):
 
 def process_dwt(X_raw):
     """
-    Apply DWT extraction to the whole dataset.
-    X_raw: DataFrame or Numpy array of shape (n_samples, n_timepoints)
+    Apply DWT extraction to the whole dataset using parallel processing.
     """
-    X_dwt = []
-    for i in range(len(X_raw)):
-        signal = X_raw.iloc[i].values if hasattr(X_raw, 'iloc') else X_raw[i]
-        feats = extract_dwt_features(signal)
-        X_dwt.append(feats)
+    signals = X_raw.values if hasattr(X_raw, 'values') else X_raw
+    X_dwt = Parallel(n_jobs=-1)(delayed(extract_dwt_features)(signal) for signal in signals)
     return np.array(X_dwt)

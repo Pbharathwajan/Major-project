@@ -1,3 +1,4 @@
+from joblib import Parallel, delayed
 import numpy as np
 
 def higuchi_fd(x, kmax=10):
@@ -56,15 +57,15 @@ def petrosian_fd(x):
     # Formula: log10(N) / (log10(N) + log10(N / (N + 0.4 * N_delta)))
     return np.log10(N) / (np.log10(N) + np.log10(N / (N + 0.4 * N_delta)))
 
+def extract_fractals_single(signal):
+    hfd = higuchi_fd(signal, kmax=10)
+    pfd = petrosian_fd(signal)
+    return [hfd, pfd]
+
 def process_fractals(X_raw):
     """
-    Apply Fractal extraction to the whole dataset.
+    Apply Fractal extraction to the whole dataset using parallel processing.
     """
-    X_frac = []
-    for i in range(len(X_raw)):
-        # print(f"Processing fractals for sample {i}", end='\r')
-        signal = X_raw.iloc[i].values if hasattr(X_raw, 'iloc') else X_raw[i]
-        hfd = higuchi_fd(signal, kmax=10)
-        pfd = petrosian_fd(signal)
-        X_frac.append([hfd, pfd])
-    return np.array(X_frac)
+    signals = X_raw.values if hasattr(X_raw, 'values') else X_raw
+    results = Parallel(n_jobs=-1)(delayed(extract_fractals_single)(signal) for signal in signals)
+    return np.array(results)
