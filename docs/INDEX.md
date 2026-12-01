@@ -9,7 +9,7 @@
 | **[README_GENERATIVE.md](README_GENERATIVE.md)** | Complete generative AI documentation | 15 min | Researchers, ML Engineers |
 | **[RESEARCH_ABSTRACT.md](RESEARCH_ABSTRACT.md)** | Academic research summary | 5 min | Academic audience |
 | **[VERSION_HISTORY.md](VERSION_HISTORY.md)** | Project evolution (v1.0 → v5.0) | 10 min | Contributors |
-| **[README.md](README.md)** | Original project README | 5 min | General users |
+| **[README.md](../README.md)** | Original project README | 5 min | General users |
 
 ---
 
@@ -26,7 +26,7 @@
    ```bash
    python3 main.py
    ```
-   → See [README.md](README.md) section "Usage"
+   → See [README.md](../README.md) section "Usage"
 
 3. **Full generative pipeline (30 min):**  
    ```bash
@@ -120,7 +120,7 @@
 ### Beginner (Just Starting)
 1. Read: [QUICKSTART.md](QUICKSTART.md)
 2. Run: `python3 test_generative.py`
-3. Explore: [README.md](README.md)
+3. Explore: [README.md](../README.md)
 
 ### Intermediate (Want to Experiment)
 1. Read: [README_GENERATIVE.md](README_GENERATIVE.md)

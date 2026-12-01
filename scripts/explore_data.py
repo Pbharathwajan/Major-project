@@ -1,7 +1,7 @@
 import pandas as pd
 
 try:
-    df = pd.read_csv('data.csv')
+    df = pd.read_csv('data/data.csv')  # run from repo root
     print("Shape:", df.shape)
     print("Columns:", df.columns.tolist()[:10], "...", df.columns.tolist()[-5:])
     print("Target distribution:")

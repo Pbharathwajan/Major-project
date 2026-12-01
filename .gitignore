@@ -4,3 +4,10 @@ __pycache__/
 .DS_Store
 guide.pdf
 guide_content.txt
+
+# Logs / IDE
+*.log
+.vscode/
+.idea/
+.claude/
+.ipynb_checkpoints/
